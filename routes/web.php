@@ -17,6 +17,12 @@ use Illuminate\Support\Facades\Route;
 //Competition route
 Route::get('ContestPro', 'UserCompetitionController@competition')->name('competition.index');
 
+Route::group(['middleware' => ['auth'], 'prefix' => 'email'], function () {
+    Route::get('/search-users', 'EmailController@searchUsers')->name('send_email_to_user.searchUsers');
+    Route::get('/', 'EmailController@index')->name('send_email_to_user.index');
+    Route::post('/send', 'EmailController@sendEmail')->name('send_email_to_user.send_email');
+});
+
 Route::group(['middleware' => ['auth'], 'prefix' => 'ContestPro'], function () {
     Route::get('/user-competition', 'UserCompetitionController@userCompetition')->name('competition.user');
     Route::get('/user-competition/info-competition/{id}/downloadtemplate', 'UserCompetitionController@downloadTemplateCompetition')->name('competition.downloadtemplatecompetition');
