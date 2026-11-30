@@ -14,7 +14,7 @@ Test Email
         </div>
         <div style="padding:16px;">
             <h4 style="margin:0 0 16px; font-size:24px; font-weight:semi-bold;">{{ $emailSubject }}</h4>
-            <div>{!! $content !!}</div>
+            <div>{{ $content }}</div>
             @if(isset($emailAttachments))
             <div class="mt-3">
                 @foreach($emailAttachments as $file)

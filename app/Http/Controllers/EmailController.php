@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class EmailController extends Controller
 {
@@ -44,7 +45,7 @@ class EmailController extends Controller
 
         $emailAttachments = [];
         foreach ($files as $file) {
-            $filename = uniqid('email_attachment_') . '_' . $file->getClientOriginalName();
+            $filename = Str::random(40) . '.' . $file->extension();
             $mime = $file->getMimeType();
             $path = 'email_attachments/' . $filename;
             $file->move(public_path('email_attachments'), $filename);
