@@ -520,7 +520,8 @@
                         "user_id": "{{ $userData['id'] }}"
                     },
                     success: function (response) {
-                        navigator.clipboard.writeText("/register?referral_code=" + response.referral_code);
+                        const base = @json(config('app.url'));
+                        navigator.clipboard.writeText(base + "/register?referral_code=" + response.referral_code);
                         alert("Link copied to clipboard.");
                     }
                 })
